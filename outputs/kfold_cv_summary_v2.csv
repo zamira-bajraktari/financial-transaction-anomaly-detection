@@ -1,5 +1,5 @@
 ,precision,precision,recall,recall,f1,f1,roc_auc,roc_auc,ap,ap
 ,mean,std,mean,std,mean,std,mean,std,mean,std
 model,,,,,,,,,,
-IsolationForest,0.2688,0.0719,0.2617,0.0676,0.2644,0.0678,0.953,0.0117,0.1677,0.0492
+IsolationForest,0.3287,0.0576,0.3276,0.0545,0.3272,0.0525,0.9565,0.0129,0.2781,0.072
 LOF,0.6069,0.0508,0.6016,0.0547,0.6034,0.0476,0.9679,0.0104,0.4783,0.0573

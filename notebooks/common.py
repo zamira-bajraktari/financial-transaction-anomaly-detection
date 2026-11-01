@@ -116,16 +116,33 @@ def load_selected_neighbors(path=SELECTED_PARAMS_PATH):
         return int(json.load(f)["n_neighbors"])
 
 
+def load_selected_if_params(path=SELECTED_PARAMS_PATH):
+    """
+    Lexon parametrat e Isolation Forest te zgjedhura ne 03 (me validim):
+    {'n_estimators': ..., 'max_samples': ...}. Perdoren ne ROC/PR, k-fold dhe SHAP.
+    """
+    with open(path, encoding="utf-8") as f:
+        sel = json.load(f)
+    if "if_params" not in sel:
+        raise KeyError(
+            "lof_selected_params.json nuk ka 'if_params'. Ekzekuto 03 te perditesuar "
+            "(me grid per Isolation Forest) nga fillimi."
+        )
+    p = sel["if_params"]
+    return {"n_estimators": int(p["n_estimators"]), "max_samples": int(p["max_samples"])}
+
+
 def evaluate(model, X_test, y_test):
     """
     Metrikat per nje model unsupervised (IsolationForest / LOF me novelty=True).
-    - precision/recall/F1/accuracy: nga predict() (pragu nga contamination)
+    - precision/recall/F1/accuracy: nga pragu decision_function < 0 (njesoj si predict(), pragu nga contamination)
     - ROC-AUC dhe AP (Average Precision): nga score-t e vazhdueshem (-decision_function)
       AP = average_precision_score e sklearn, qe e perdorim si permbledhje te kurbes
       Precision-Recall (ne tekst: "Average Precision (AP)").
     """
-    pred = (model.predict(X_test) == -1).astype(int)
-    scores = -model.decision_function(X_test)  # me i larte = me anomal
+    dec = model.decision_function(X_test)   # nje kalim i vetem (me i shpejte se predict + decision_function)
+    pred = (dec < 0).astype(int)            # njesoj si predict(): 1 = anomali
+    scores = -dec                           # me i larte = me anomal
     return {
         "accuracy": accuracy_score(y_test, pred),
         "precision": precision_score(y_test, pred, zero_division=0),
