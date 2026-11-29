@@ -1,0 +1,9 @@
+Feature Set,Model,Precision,Recall,F1-score,ROC-AUC,Average Precision
+All features,Isolation Forest,0.0362,0.8108,0.0693,0.945,0.1181
+All features,Local Outlier Factor,0.0259,0.8514,0.0503,0.9545,0.462
+Top 5,Isolation Forest,0.0134,0.8784,0.0263,0.9507,0.4826
+Top 5,Local Outlier Factor,0.0816,0.8311,0.1486,0.9353,0.3306
+Top 7,Isolation Forest,0.0173,0.8581,0.0338,0.9554,0.3791
+Top 7,Local Outlier Factor,0.042,0.8311,0.08,0.9321,0.3278
+Top 10,Isolation Forest,0.0208,0.8649,0.0407,0.9511,0.5417
+Top 10,Local Outlier Factor,0.0283,0.8581,0.0549,0.9422,0.2889
