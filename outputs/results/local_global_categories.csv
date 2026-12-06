@@ -1,0 +1,5 @@
+Category,0,1
+Detected by both,586,115
+LOF only,3157,9
+Isolation Forest only,2788,2
+Detected by neither,78764,22

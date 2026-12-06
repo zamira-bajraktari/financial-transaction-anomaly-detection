@@ -1,0 +1,6 @@
+metric,mean_diff(IF-LOF),corrected_t,corrected_p,naive_paired_p,wilcoxon_p
+precision,-0.2782,-7.875,2e-06,0.0,6.1e-05
+recall,-0.274,-5.595,6.6e-05,0.0,0.000653
+f1,-0.2762,-6.69,1e-05,0.0,6.1e-05
+ap,-0.2003,-5.261,0.00012,0.0,6.1e-05
+roc_auc,-0.0114,-1.909,0.076934,0.00096,0.002014

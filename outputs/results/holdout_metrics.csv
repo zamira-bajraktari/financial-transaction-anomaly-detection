@@ -1,4 +1,4 @@
-,accuracy,precision,recall,f1,roc_auc,ap
+model,accuracy,precision,recall,f1,roc_auc,ap
 "Isolation Forest (n_estimators=100, max_samples=4096)",0.9977,0.3116,0.2905,0.3007,0.9426,0.2358
 LOF (n_neighbors=500),0.9986,0.6119,0.5541,0.5816,0.9459,0.461
 Klasifikues trivial (gjithcka normale),0.9983,0.0,0.0,0.0,0.5,0.0017
